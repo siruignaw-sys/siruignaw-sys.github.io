@@ -13,7 +13,8 @@ pub fn page() -> str {
     """
     <h1> Sirui Wang </h1>
     <pre id="donut"></pre>
-    A student at UC Irvine studying Computer Science. 
+    A student at UC Irvine studying Computer Science. *This page and the donut are rendered by Blood compiled to WebAssembly. <a href = "https://github.com/siruignaw-sys/siruignaw-sys.github.io">Github</a>
+    <br></br>
     <a href = "https://www.github.com/siruignaw-sys"> Github </a> <a href="https://www.linkedin.com/in/sirui-wang-cs"> LinkedIn</a>
     siruignaw@gmail.com
     resume tba

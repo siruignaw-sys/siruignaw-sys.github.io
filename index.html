@@ -47,7 +47,6 @@
       const result = await WebAssembly.instantiateStreaming(fetch("site.wasm"), {});
       const blood = result.instance.exports;
       blood.__wasm_call_ctors();
-      console.log(blood.add(4, 1))
       const size = 10000;
       const spot = blood.blood_alloc(size, 16) >>> 0;
       const count = blood.render(spot, size);

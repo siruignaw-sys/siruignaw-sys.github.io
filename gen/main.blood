@@ -15,31 +15,31 @@ pub fn page() -> str {
 
     <h2> Projects </h2>
 
-    <h2> SiteScout </h2> <a href = "https://github.com/Kanwar-Ghuman/Scouts"> Github</a>
+    <h3> SiteScout </h3> <a href = "https://github.com/Kanwar-Ghuman/Scouts"> Github</a>
     <ul>
-      <li> Hackathon project for Bronco Minihacks 2026. Won 2 tracks: Best use of Snowflake and Local Businesses </li>
-      <li> Uses a decision model and Snowflake's data bank to find optimal locations for local businesses based on nearby locations and competition. </li>
+      <li> 2 person hackathon project for Bronco Minihacks 2026. Won 2 tracks: Best use of Snowflake and Local Businesses </li>
+      <li> Uses a decision model and Snowflake's data bank to find optimal locations for local businesses based on nearby locations and competition. I was in charge of data and pitch. </li>
     </ul>
 
-    <h2> Protein Retention Indicator Predictor (prodes-rs/pichia-iex)</h2> <a href="https://github.com/siruignaw-sys/prodes-rs">prodes-rs Github </a> <a href="https://github.com/siruignaw-sys/pichia-iex"> pichia-iex Github</a>
+    <h3> Protein Retention Indicator Predictor (prodes-rs/pichia-iex)</h3> <a href="https://github.com/siruignaw-sys/prodes-rs">prodes-rs Github </a> <a href="https://github.com/siruignaw-sys/pichia-iex"> pichia-iex Github</a>
     <ul> 
-      <li> Predicts the retention time of proteins in ion-exchange chromatography. Copies the results of a study by Neijenhuis et al. on E.coli in Rust, matching on 13 commercial proteins with an R^2 of 0.79 to the original's 0.84. </li>
+      <li> Predicts the retention time of proteins in ion-exchange chromatography. Reproduces the results of a study by Neijenhuis et al. on E.coli in Rust, matching on 13 commercial proteins with an R^2 of 0.79 to the original's 0.84. </li>
       <li> Found a few inconsistencies in the original study's numbers from mine which resulted from some protein structures listing an amino acid in two positions, where the original tool would give a charge of 0, throwing off its results. </li>
     </ul>
 
-    <h2> Handy Continuous Dictation </h2> <a href="https://github.com/siruignaw-sys/Handy-Continuous-Dictation">Github </a>
+    <h3> Handy Continuous Dictation </h3> <a href="https://github.com/siruignaw-sys/Handy-Continuous-Dictation">Github </a>
     <ul>
       <li> Allows hands-free dictation as an addition to Handy, the open-source application by cjpais. </li>
       <li> Created for my father which he now uses often for his work in the field of microbiology. </li>
     </ul>
 
-    <h2> DSH Bandit Search </h2> <a href="https://github.com/siruignaw-sys/dsh-tool-bandit-search">Github</a>
+    <h3> DSH Bandit Search </h3> <a href="https://github.com/siruignaw-sys/dsh-tool-bandit-search">Github</a>
     <ul>
       <li> Created a Thompson multi-armed bandit search tool for thorough and fast searches, featured in an awesome-dsh-plugins list. </li>
       <li> The tool works for DeepSeek Harness, an open-source agent harness with over 300k stars. </li>
     </ul>
 
-    <h2> donutty </h2> <a href = "https://github.com/siruignaw-sys/donutty">Github</a>
+    <h3> donutty </h3> <a href = "https://github.com/siruignaw-sys/donutty">Github</a>
     <ul>
       <li> My most recent project, which, at its completion, will be a lightweight 3D renderer that renders models completely in the terminal. </li>
       <li> Inspired by donut.c, a famous program by a1k0n written in C, rewritten in Rust for v0. </li>
@@ -49,13 +49,21 @@ pub fn page() -> str {
 
 @export("render")
 pub fn render(mut out: [u8]) -> u32 {
-    let bytes = std.bytes.of_str(page());
-    let n = bytes.len();
+    let bytes = std.bytes.of_str(page())
+    let n = bytes.len()
     if n > out.len() {
-        return 0;
+        return 0
     }
     for i in 0..n {
-        out[i] = bytes[i];
+        out[i] = bytes[i]
     }
-    n.to_u32();
+    n.to_u32()
+}
+
+pub fn main() needs { std.sys.Process } fails { std.sys.IoError, std.sys.Nonzero } {
+    let cmd = std.sys.command("blood")
+    cmd.args = ["build", "--target", "wasm32-unknown-unknown", "--emit", "cdylib", "-o", "../site.wasm"] 
+    cmd.stdout = .Inherit
+    cmd.stderr = .Inherit
+    let _ = std.sys.Process.run(cmd)?
 }

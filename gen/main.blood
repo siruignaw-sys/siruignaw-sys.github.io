@@ -11,45 +11,78 @@ pub fn add(x: i32, y: i32) -> i32 {
 
 pub fn page() -> str {
     """
-    <h1> Sirui Wang </h1>
-    <pre id="donut"></pre>
-    A student at UC Irvine studying Computer Science. *This page and the donut are rendered by Blood compiled to WebAssembly. <a href = "https://github.com/siruignaw-sys/siruignaw-sys.github.io">Github</a>
-    <br></br>
-    <a href = "https://www.github.com/siruignaw-sys"> Github </a> <a href="https://www.linkedin.com/in/sirui-wang-cs"> LinkedIn</a>
-    siruignaw@gmail.com
-    resume tba
+    <header>
+      <div>
+        <h1>Sirui Wang</h1>
+        <div>A student at <b>UC Irvine</b> studying <b>Computer Science</b>.</div>
+        <div class="note">*This page and the donut are rendered by Blood compiled to WebAssembly. <a href="https://github.com/siruignaw-sys/siruignaw-sys.github.io">source</a></div>
+        <nav>
+          <a href="https://www.github.com/siruignaw-sys">github</a>
+          <a href="https://www.linkedin.com/in/sirui-wang-cs">linkedin</a>
+          <a href="mailto:siruignaw@gmail.com" target="_self">siruignaw@gmail.com</a>
+          <a href="resume.pdf">resume</a>
+        </nav>
+      </div>
+      <pre id="donut" aria-hidden="true"></pre>
+    </header>
 
-    <h2> Projects </h2>
+    <h2>Projects</h2>
 
-    <h3> SiteScout </h3> <a href = "https://github.com/Kanwar-Ghuman/Scouts"> Github</a>
-    <ul>
-      <li> 2 person hackathon project for Bronco Minihacks 2026. Won 2 tracks: Best use of Snowflake and Local Businesses </li>
-      <li> Uses a decision model and Snowflake's data bank to find optimal locations for local businesses based on nearby locations and competition. I was in charge of data and pitch. </li>
-    </ul>
+    <section>
+      <div>
+        <h3>SiteScout</h3>
+        <a href="https://github.com/Kanwar-Ghuman/Scouts">github</a>
+      </div>
+      <ul>
+        <li>2 person hackathon project for Bronco Minihacks 2026. <b>Won 2 tracks</b>: Best use of Snowflake and Local Businesses</li>
+        <li>Uses a decision model and Snowflake's data bank to find optimal locations for local businesses based on nearby locations and competition. I was in charge of data and pitch.</li>
+      </ul>
+    </section>
 
-    <h3> Protein Retention Indicator Predictor (prodes-rs/pichia-iex)</h3> <a href="https://github.com/siruignaw-sys/prodes-rs">prodes-rs Github </a> <a href="https://github.com/siruignaw-sys/pichia-iex"> pichia-iex Github</a>
-    <ul> 
-      <li> Predicts the retention time of proteins in ion-exchange chromatography. Reproduces the results of a study by Neijenhuis et al. on E.coli in Rust, matching on 13 commercial proteins with an R^2 of 0.79 to the original's 0.84. </li>
-      <li> Found a few inconsistencies in the original study's numbers from mine which resulted from some protein structures listing an amino acid in two positions, where the original tool would give a charge of 0, throwing off its results. </li>
-    </ul>
+    <section>
+      <div>
+        <h3>Protein Retention Indicator Predictor (prodes-rs/pichia-iex)</h3>
+        <a href="https://github.com/siruignaw-sys/prodes-rs">prodes-rs github</a>
+        <a href="https://github.com/siruignaw-sys/pichia-iex">pichia-iex github</a>
+      </div>
+      <ul>
+        <li>Predicts the retention time of proteins in ion-exchange chromatography. Reproduces the results of a study by Neijenhuis et al. on E.coli in Rust, matching on 13 commercial proteins with an <b>R^2 of 0.79</b> to the original's 0.84.</li>
+        <li>Found a few inconsistencies in the original study's numbers from mine which resulted from some protein structures listing an amino acid in two positions, where the original tool would give a charge of 0, throwing off its results.</li>
+      </ul>
+    </section>
 
-    <h3> Handy Continuous Dictation </h3> <a href="https://github.com/siruignaw-sys/Handy-Continuous-Dictation">Github </a>
-    <ul>
-      <li> Allows hands-free dictation as an addition to Handy, the open-source application by cjpais. </li>
-      <li> Created for my father which he now uses often for his work in the field of microbiology. </li>
-    </ul>
+    <section>
+      <div>
+        <h3>Handy Continuous Dictation</h3>
+        <a href="https://github.com/siruignaw-sys/Handy-Continuous-Dictation">github</a>
+      </div>
+      <ul>
+        <li>Allows <b>hands-free dictation</b> as an addition to Handy, the open-source application by cjpais.</li>
+        <li>Created for my father which he now uses often for his work in the field of microbiology.</li>
+      </ul>
+    </section>
 
-    <h3> DSH Bandit Search </h3> <a href="https://github.com/siruignaw-sys/dsh-tool-bandit-search">Github</a>
-    <ul>
-      <li> Created a Thompson multi-armed bandit search tool for thorough and fast searches, featured in an awesome-dsh-plugins list. </li>
-      <li> The tool works for DeepSeek Harness, an open-source agent harness with over 300k stars. </li>
-    </ul>
+    <section>
+      <div>
+        <h3>DSH Bandit Search</h3>
+        <a href="https://github.com/siruignaw-sys/dsh-tool-bandit-search">github</a>
+      </div>
+      <ul>
+        <li>Created a <b>Thompson multi-armed bandit</b> search tool for thorough and fast searches, featured in an awesome-dsh-plugins list.</li>
+        <li>The tool works for DeepSeek Harness, an open-source agent harness with over 300k stars.</li>
+      </ul>
+    </section>
 
-    <h3> donutty </h3> <a href = "https://github.com/siruignaw-sys/donutty">Github</a>
-    <ul>
-      <li> My most recent project, which, at its completion, will be a lightweight 3D renderer that renders models completely in the terminal. </li>
-      <li> Inspired by donut.c, a famous program by a1k0n written in C, rewritten in Rust for v0. </li>
-    </ul>
+    <section>
+      <div>
+        <h3>donutty</h3>
+        <a href="https://github.com/siruignaw-sys/donutty">github</a>
+      </div>
+      <ul>
+        <li>My most recent project, which, at its completion, will be a <b>lightweight 3D renderer</b> that renders models completely in the terminal.</li>
+        <li>Inspired by donut.c, a famous program by a1k0n written in C, rewritten in Rust for v0.</li>
+      </ul>
+    </section>
     """
 }
 

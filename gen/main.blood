@@ -1,5 +1,9 @@
 namespace gen
 
+const WIDTH: u64 = 80
+const HEIGHT: u64 = 24
+const PI: f64 = std.f64.PI
+
 @export("add")
 pub fn add(x: i32, y: i32) -> i32 {
     x + y
@@ -8,6 +12,7 @@ pub fn add(x: i32, y: i32) -> i32 {
 pub fn page() -> str {
     """
     <h1> Sirui Wang </h1>
+    <pre id="donut"></pre>
     A student at UC Irvine studying Computer Science. 
     <a href = "https://www.github.com/siruignaw-sys"> Github </a> <a href="https://www.linkedin.com/in/sirui-wang-cs"> LinkedIn</a>
     siruignaw@gmail.com
@@ -60,6 +65,73 @@ pub fn render(mut out: [u8]) -> u32 {
     n.to_u32()
 }
 
+@export("donut")
+pub fn donut(a: f64, b: f64, mut output: [u8]) -> u32 {
+    let n = (WIDTH + 1)* HEIGHT
+    if n > output.len() {
+        return 0
+    }
+    for i in 0..n {
+        output[i] = ' '
+    }
+    for y in 0..HEIGHT {
+        output[y* 81 + 80] = '\n'
+    }
+    let theta_spacing: f64 = 0.07;
+    let phi_spacing: f64 = 0.02;
+    let r1 = 1.0;
+    let r2 = 2.0;
+    let k2 = 5.0;
+    let k1 = (WIDTH.to_f64()* k2 * 3.0 / (8.0 * (r1 + r2)))
+        .min(2.0 * HEIGHT.to_f64()* k2 * 3.0 / (8.0 * (r1 + r2)));
+    let lights = std.bytes.of_str(".,-~:;=!*#$$@") 
+    let (cos_a, sin_a) = (a.cos(), a.sin());
+    let (cos_b, sin_b) = (b.cos(), b.sin());
+
+    let zbuffer = Vec.filled<f64>(n, 0.0)
+
+    let theta = 0.0;
+    while theta < 2.0 * PI {
+        let (costheta, sintheta) = (theta.cos(), theta.sin());
+        let phi: f64 = 0.0;
+        while phi < 2.0 * PI {
+            let (cosphi, sinphi) = (phi.cos(), phi.sin());
+
+            let circlex = r2 + r1 * costheta;
+            let circley = r1 * sintheta;
+
+            let x = circlex * (cos_b * cosphi + sin_a * sin_b * sinphi) 
+                - circley * cos_a * sin_b;
+            let y = circlex * (sin_b * cosphi - sin_a * cos_b * sinphi) 
+                + circley * cos_a * cos_b;
+            let z = k2 + cos_a * circlex * sinphi + circley * sin_a;
+            let ooz = 1.0/z;
+
+            let xp = (WIDTH.to_f64() / 2.0  + k1 * ooz * x).to_i32().to_u64();
+            let yp = (HEIGHT.to_f64() / 2.0 - k1/2.0 * ooz * y).to_i32().to_u64();
+
+            let l = cosphi * costheta * sin_b - cos_a * costheta * sinphi - sin_a 
+                * sintheta + cos_b * (cos_a * sintheta - costheta * sin_a * sinphi);
+            
+            if l > 0.0 {
+                if xp < WIDTH  && yp < HEIGHT {
+                    if ooz > zbuffer[yp*81 + xp] {
+                            zbuffer[yp*81 + xp] = ooz;
+                            let luminance_index = l*8.0;
+                            output[yp * 81 + xp] = lights[luminance_index.to_i32().to_u64()];
+                    }
+                }
+            }
+            phi += phi_spacing;
+        }
+        theta += theta_spacing;
+    }
+    n.to_u32()
+
+}
+
+
+
 pub fn main() needs { std.sys.Process } fails { std.sys.IoError, std.sys.Nonzero } {
     let cmd = std.sys.command("blood")
     cmd.args = ["build", "--target", "wasm32-unknown-unknown", "--emit", "cdylib", "-o", "../site.wasm"] 
@@ -67,3 +139,5 @@ pub fn main() needs { std.sys.Process } fails { std.sys.IoError, std.sys.Nonzero
     cmd.stderr = .Inherit
     let _ = std.sys.Process.run(cmd)?
 }
+
+

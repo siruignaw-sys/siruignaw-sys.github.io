@@ -52,10 +52,23 @@
       const count = blood.render(spot, size);
       const bytes = new Uint8Array(blood.memory.buffer, spot, count);
       const text = new TextDecoder().decode(bytes);
-      console.log(text);
       if (count > 0) {
         document.body.innerHTML=text;
       }
+      const donut_size = 10000;
+      const donut_spot = blood.blood_alloc(donut_size, 16) >>> 0;
+      function draw(time) {
+        const a = 1 + time * 0.0021;
+        const b = 1 + time * 0.0009;
+        const donut_count = blood.donut(a, b, donut_spot, donut_size);
+        const donut_bytes = new Uint8Array(blood.memory.buffer, donut_spot, donut_count);
+        const donutText = new TextDecoder().decode(donut_bytes);
+        if (donut_count > 0) {
+          document.getElementById("donut").textContent = donutText;
+        }
+        requestAnimationFrame(draw)
+      }
+      requestAnimationFrame(draw)
     </script>
   </body>
   </html>

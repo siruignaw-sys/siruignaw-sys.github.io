@@ -2,5 +2,5 @@ Package {
     name: "gen"
     version: "0.1.0"
     entry: "gen.main"
-    ffi: Ffi{ symbols:["add", "render"] }
+    ffi: Ffi{ symbols:["add", "render", "donut"] }
 }
